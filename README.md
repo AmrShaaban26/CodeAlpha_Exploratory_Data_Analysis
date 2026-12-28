@@ -4,7 +4,7 @@
 [![Jupyter](https://shields.io)](https://jupyter.org)
 [![Pandas](https://shields.io)](https://pydata.org)
 [![SciPy](https://shields.io)](https://scipy.org)
-[![License: CC0-1.0](https://shields.io)](http://creativecommons.org)
+[![License: CC0-1.0](https://shields.io)](https://creativecommons.org)
 
 > **An end-to-end Exploratory Data Analysis (EDA) investigating daily particulate matter, trace gases, US/EU Air Quality Indices, and meteorological drivers across 31 global megacities (`48,383` observations from `2022-08-01` to `2026-11-25`).**
 
