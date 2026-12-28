@@ -1,10 +1,10 @@
 # 🌍 Global Cities Air Quality & Climate EDA (2022–2026)
 
-[![Python](https://shields.io)](https://python.org)
-[![Jupyter](https://shields.io)](https://jupyter.org)
-[![Pandas](https://shields.io)](https://pydata.org)
-[![SciPy](https://shields.io)](https://scipy.org)
-[![License: CC0-1.0](https://shields.io)](https://creativecommons.org)
+[![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![SciPy](https://img.shields.io/badge/SciPy-Hypothesis%20Testing-8CAAE6?logo=scipy&logoColor=white)](https://scipy.org/)
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 
 > **An end-to-end Exploratory Data Analysis (EDA) investigating daily particulate matter, trace gases, US/EU Air Quality Indices, and meteorological drivers across 31 global megacities (`48,383` observations from `2022-08-01` to `2026-11-25`).**
 
@@ -32,20 +32,20 @@ Developed as part of the **CodeAlpha Data Analytics Internship**, this project e
 * **Regional Health Burden:** Nearly **70% of observed days in South Asia** fall into *Unhealthy for Sensitive Groups* or worse, whereas **Europe** and **Oceania** record virtually **0%** unhealthy days.
 
 ### 2. Seasonal Haze Cycles & Calendar-Aligned "Weekend Effects"
-* **Monsoon vs. Winter Inversion U-Curves:** South Asian \(\text{PM}_{2.5}\) plunges from **`~93 µg/m³` in January** down to **`~30 µg/m³` in July–August** during summer monsoon washouts before surging past **`80 µg/m³`** in November–December.
+* **Monsoon vs. Winter Inversion U-Curves:** South Asian PM₂.₅ plunges from **`~93 µg/m³` in January** down to **`~30 µg/m³` in July–August** during summer monsoon washouts before surging past **`80 µg/m³`** in November–December.
 * **Unmasking Dual Weekend Calendars:** Averaging all 31 cities together masks commuter NO₂ drops because different regions observe different weekends. Separating them reveals distinct calendar-aligned troughs:
   * **Fri–Sat Weekend Cities (`Cairo`, `Riyadh`, `Dubai`):** NO₂ peaks on Monday–Tuesday (`~41–41.5 µg/m³`) and drops to its lowest point on **Friday–Saturday (`~38.6 µg/m³`)**.
   * **Sat–Sun Weekend Cities (`London`, `Paris`, `New York`, `Tokyo`, `Berlin`):** NO₂ drops by **`~9.5%`** from mid-week peaks to its **Sunday low (`25.5 µg/m³`)**.
 
 ### 3. Weather Drivers & The Rain Washout Effect
-* **Heat Fuels Ground-Level Ozone (r = +0.4917):** Daily maximum temperature (`temperature_2m_max`) is the strongest positive driver of `ozone_mean` due to sunlight-triggered photochemical reactions.
-* **Wind Clears Combustion Gases, Not Desert Dust:** High `wind_speed_10m_max` disperses CO (r = -0.32), \(\text{PM}_{2.5}\) (r = -0.30), and NO₂ (r = -0.27), but leaves PM₁₀ nearly unaffected (r = -0.08) because strong winds resuspend coarse dust in arid cities.
-* **Non-Linear Rain Scavenging:** While linear Pearson correlation flattens zero-inflated rainfall (r = -0.08), comparing **Rainy Days (`>1 mm`)** against **Dry Days (`≤1 mm`)** reveals dramatic scavenging:
+* **Heat Fuels Ground-Level Ozone (`r = +0.4917`):** Daily maximum temperature (`temperature_2m_max`) is the strongest positive driver of `ozone_mean` due to sunlight-triggered photochemical reactions.
+* **Wind Clears Combustion Gases, Not Desert Dust:** High `wind_speed_10m_max` disperses CO (`r = -0.32`), PM₂.₅ (`r = -0.30`), and NO₂ (`r = -0.27`), but leaves PM₁₀ nearly unaffected (`r = -0.08`) because strong winds resuspend coarse dust in arid cities.
+* **Non-Linear Rain Scavenging:** While linear Pearson correlation flattens zero-inflated rainfall (`r = -0.08`), comparing **Rainy Days (`>1 mm`)** against **Dry Days (`≤1 mm`)** reveals dramatic scavenging:
 
 | Metric | Dry Day (`≤1 mm`) | Rainy Day (`>1 mm`) | % Reduction |
 | :--- | :---: | :---: | :---: |
-| **Mean PM₁₀ (μg/m³)** | `57.21` | `34.86` | **`-39.1%`** |
-| **Mean \(\text{PM}_{2.5}\) (μg/m³)** | `31.27` | `25.05` | **`-19.9%`** |
+| **Mean PM₁₀ (µg/m³)** | `57.21` | `34.86` | **`-39.1%`** |
+| **Mean PM₂.₅ (µg/m³)** | `31.27` | `25.05` | **`-19.9%`** |
 | **Mean US AQI** | `95.94` | `81.67` | **`-14.9%`** |
 
 ### 4. Intraday Spikes & US vs. EU AQI Divergence
@@ -56,13 +56,13 @@ Developed as part of the **CodeAlpha Data Analytics Internship**, this project e
 
 ## 📊 Statistical Hypothesis Testing Summary
 
-All three core domain hypotheses were validated at α = 0.05 using `scipy.stats`:
+All three core domain hypotheses were validated at `α = 0.05` using `scipy.stats`:
 
 | Hypothesis Tested | Statistical Test | Test Statistic | p-Value | Conclusion |
 | :--- | :--- | :---: | :---: | :--- |
-| **Rain Washout on PM₁₀** (`≤1 mm` vs. `>1 mm`) | Welch's Two-Sample t-Test | t = 33.42 | 5.60 × 10⁻²⁴² | **Reject H₀** (Highly Significant) |
-| **Weekend NO₂ Drop** (Mon–Fri vs. Sat–Sun) | Welch's Two-Sample t-Test | t = 3.90 | 9.73 × 10⁻⁵ | **Reject H₀** (Highly Significant) |
-| **Max Temp vs. Ground-Level Ozone** | Pearson Correlation Test | r = 0.4917 | < 10⁻³⁰⁰ | **Reject H₀** (Highly Significant) |
+| **Rain Washout on PM₁₀** (`≤1 mm` vs. `>1 mm`) | Welch's Two-Sample t-Test | `t = 33.42` | `5.60 × 10⁻²⁴²` | **Reject H₀** (Highly Significant) |
+| **Weekend NO₂ Drop** (Mon–Fri vs. Sat–Sun) | Welch's Two-Sample t-Test | `t = 3.90` | `9.73 × 10⁻⁵` | **Reject H₀** (Highly Significant) |
+| **Max Temp vs. Ground-Level Ozone** | Pearson Correlation Test | `r = 0.4917` | `< 10⁻³⁰⁰` | **Reject H₀** (Highly Significant) |
 
 ---
 
@@ -93,7 +93,7 @@ CodeAlpha_Exploratory_Data_Analysis/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/YOUR_USERNAME/CodeAlpha_Exploratory_Data_Analysis.git
    cd CodeAlpha_Exploratory_Data_Analysis
    ```
 
@@ -118,5 +118,5 @@ CodeAlpha_Exploratory_Data_Analysis/
 
 ## 🙏 Acknowledgments
 
-* **Dataset Source:** Open-Meteo Historical Weather (ERA5) & Air Quality (CAMS/Copernicus) APIs (`CC0 1.0 Public Domain`).
+* **Dataset Source:** Open-Meteo Historical Weather (ERA5) & Air Quality (CAMS/Copernicus) APIs ([CC0 1.0 Public Domain](https://creativecommons.org/publicdomain/zero/1.0/)).
 * **Program:** CodeAlpha Data Analytics Internship.
